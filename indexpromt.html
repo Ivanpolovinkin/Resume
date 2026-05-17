@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме | Половинкин Иван Алексеевич</title>
+    <style>
+        /* --- 1. ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ --- */
+        :root {
+            --bg-color: #f8fafc; /* Светлый современный фон */
+            --card-bg: #ffffff; /* Фон для блоков */
+            --text-main: #1e293b; /* Основной темный текст */
+            --text-muted: #64748b; /* Второстепенный текст */
+            --accent: #3b82f6; /* Акцентный синий цвет */
+            --accent-hover: #2563eb; /* Цвет кнопок при наведении */
+            --border: #e2e8f0; /* Цвет аккуратных рамок */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* --- 2. ТИПОГРАФИКА И КОНТЕЙНЕРЫ --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            color: var(--text-main);
+        }
+
+            /* Небольшая линия под заголовками секций для стиля */
+            h2::after {
+                content: '';
+                display: block;
+                width: 40px;
+                height: 3px;
+                background-color: var(--accent);
+                margin-top: 8px;
+                border-radius: 2px;
+            }
+
+        /* --- 3. ХЕДЕР (КРАТКАЯ ИНФОРМАЦИЯ) --- */
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+            header h1 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+                letter-spacing: -0.02em;
+            }
+
+            header .subtitle {
+                font-size: 1.2rem;
+                color: var(--text-muted);
+                margin-bottom: 25px;
+            }
+
+        /* Контейнер для интерактивных кнопок в шапке (Flexbox) */
+        .header-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+            .btn:hover {
+                background-color: var(--accent-hover);
+            }
+
+            .btn:active {
+                transform: scale(0.98);
+            }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+            .btn-secondary:hover {
+                background-color: #eff6ff;
+            }
+
+        /* --- 4. СТИЛИ ДЛЯ СЕКЦИЙ И АНИМАЦИИ --- */
+        /* Класс fade-in подготавливает элементы к анимации появления при скролле */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+            /* Этот класс добавляется через JS, когда элемент попадает в зону видимости */
+            .fade-in.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- 5. ОПЫТ РАБОТЫ И ОБРАЗОВАНИЕ (СПИСКИ) --- */
+        .timeline-item {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+            .timeline-item:last-child {
+                margin-bottom: 0;
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .position {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .company-uni {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .duration {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .description {
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* --- 6. НАВЫКИ (CSS GRID) --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Две колонки для Хард и Софт навыков */
+            gap: 30px;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+            .skills-list li {
+                background: #f1f5f9;
+                margin-bottom: 10px;
+                padding: 10px 15px;
+                border-radius: 6px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+            }
+
+                /* Небольшой маркер перед текстом навыка */
+                .skills-list li::before {
+                    content: "•";
+                    color: var(--accent);
+                    font-weight: bold;
+                    display: inline-block;
+                    width: 1em;
+                    margin-left: -0.2em;
+                }
+
+        /* --- 7. ФОРМА ОБРАТНОЙ СВЯЗИ --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 6px;
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                font-family: inherit;
+                font-size: 1rem;
+                background-color: #fff;
+                transition: border-color 0.2s ease;
+            }
+
+                /* Фокус на полях ввода */
+                .form-group input:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--accent);
+                }
+
+        /* --- 8. АДАПТИВНОСТЬ (MEDIA QUERIES) --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 40px 0;
+            }
+
+                header h1 {
+                    font-size: 2rem;
+                }
+
+            section {
+                padding: 25px;
+            }
+
+            /* Схлопываем сетку навыков в одну колонку на планшетах и мобилках */
+            .skills-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            /* Перенос даты на новую строку для компактности */
+            .timeline-header {
+                flex-direction: column;
+            }
+
+            .duration {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Половинкин Иван Алексеевич</h1>
+            <div class="subtitle">Инженер по автоматизации / Разработчик ПО</div>
+            <p style="max-width: 600px; margin: 0 auto 30px; color: var(--text-muted);">
+                Студент 3 курса направления «Автоматизация технологических процессов и производств». Специализируюсь на проектировании автоматизированных систем управления, разработке прикладного ПО и интеграции современных промышленных протоколов.
+            </p>
+            <div class="header-buttons">
+                <button class="btn" onclick="scrollToContact()">Связаться со мной</button>
+                <button class="btn btn-secondary" onclick="downloadResume()">Скачать резюме</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="fade-in">
+            <h2>Опыт работы</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="position">Разработчик систем автоматизации / Стажер</span> —
+                        <span class="company-uni">НИИ Технологических Процессов</span>
+                    </div>
+                    <span class="duration">Сентябрь 2025 — По наст. время</span>
+                </div>
+                <div class="description">
+                    Разработка модулей на C++ и Qt для визуализации работы промышленных контроллеров. Написание скриптов автоматизации рутинных процессов тестирования кода. Участие в совещаниях по проектированию архитектуры взаимодействия оборудования.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="position">Лабораторная практика на производстве</span> —
+                        <span class="company-uni">Кафедра АПП Университета</span>
+                    </div>
+                    <span class="duration">2024 — 2025 гг.</span>
+                </div>
+                <div class="description">
+                    Программирование технологических циклов обработки деталей на симуляторах ЧПУ. Проектирование трехмерных параметрических моделей узлов и разработка конструкторской документации.
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2>Образование</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="position">Бакалавриат: Автоматизация технологических процессов и производств</span> —
+                        <span class="company-uni">Высшее техническое учебное заведение</span>
+                    </div>
+                    <span class="duration">2023 — 2027 гг.</span>
+                </div>
+                <div class="description">
+                    Студент 3 курса академической группы АДБ-23-08. Изучение теоретических основ автоматического управления, микропроцессорной техники, систем программирования ЧПУ и современных подходов к промышленной программной инженерии.
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2>Навыки</h2>
+            <div class="skills-container">
+                <div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.1rem; color: var(--text-muted);">Технические (Hard Skills)</h3>
+                    <ul class="skills-list">
+                        <li>Языки программирования: C++, C#</li>
+                        <li>САПР: T-FLEX CAD, КОМПАС-3D</li>
+                        <li>Среды и фреймворки: Visual Studio, Qt</li>
+                        <li>Промышленность: Системы ЧПУ Sinumerik</li>
+                        <li>Инструменты: Git, UML-моделирование</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.1rem; color: var(--text-muted);">Личные (Soft Skills)</h3>
+                    <ul class="skills-list">
+                        <li>Техническое и инженерное мышление</li>
+                        <li>Внимание к деталям при работе с кодом</li>
+                        <li>Умение анализировать архитектурные паттерны</li>
+                        <li>Командная работа и распределение задач</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="fade-in">
+            <h2>Связаться со мной</h2>
+            <form id="feedback-form" novalidate onsubmit="validateAndSubmit(event)">
+                <div class="form-group">
+                    <label for="form-name">Ваше имя</label>
+                    <input type="text" id="form-name" placeholder="Иван">
+                </div>
+                <div class="form-group">
+                    <label for="form-email">Электронная почта (Email)</label>
+                    <input type="email" id="form-email" placeholder="example@mail.ru">
+                </div>
+                <div class="form-group">
+                    <label for="form-message">Сообщение</label>
+                    <textarea id="form-message" rows="4" placeholder="Текст вашего сообщения..."></textarea>
+                </div>
+                <button type="submit" class="btn">Отправить сообщение</button>
+            </form>
+        </section>
+
+    </div>
+
+    <script>
+        /* --- Плавный скролл к форме связи --- */
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        /* --- Заглушка для скачивания резюме --- */
+        function downloadResume() {
+            alert("Файл резюме в формате PDF будет доступен после загрузки 'resume.pdf' в корень вашего GitHub репозитория.");
+        }
+
+        /* --- Валидация и обработка отправки формы --- */
+        function validateAndSubmit(event) {
+            // Отменяем стандартную перезагрузку страницы при отправке формы
+            event.preventDefault();
+
+            // Получаем доступ к полям
+            const nameInput = document.getElementById('form-name');
+            const emailInput = document.getElementById('form-email');
+            const messageInput = document.getElementById('form-message');
+
+            // Регулярное выражение для базовой проверки формата email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Логика проверки условий валидации
+            if (nameInput.value.trim().length < 2) {
+                alert("Пожалуйста, введите корректное имя (не менее 2 символов).");
+                nameInput.focus();
+                return;
+            }
+
+            if (!emailRegex.test(emailInput.value.trim())) {
+                alert("Пожалуйста, введите корректный адрес электронной почты.");
+                emailInput.focus();
+                return;
+            }
+
+            if (messageInput.value.trim().length < 5) {
+                alert("Пожалуйста, введите сообщение (не менее 5 символов).");
+                messageInput.focus();
+                return;
+            }
+
+            // Если все проверки пройдены успешно
+            alert(`Спасибо за сообщение, ${nameInput.value.trim()}! Форма успешно отправлена (симуляция).`);
+
+            // Очищаем форму после успешной отправки
+            document.getElementById('feedback-form').reset();
+        }
+
+        /* --- Плавное появление секций при скролле (Intersection Observer API) --- */
+        document.addEventListener("DOMContentLoaded", function () {
+            const animatedElements = document.querySelectorAll('.fade-in');
+
+            // Настройки отслеживания (элемент считается видимым, если он зашел на 10% в экран)
+            const observerOptions = {
+                root: null,
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Добавляем класс, запускающий CSS-анимацию
+                        entry.target.classList.add('visible');
+                        // Отключаем наблюдение за элементом, так как анимация однократная
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Запускаем наблюдение за каждой секцией
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
